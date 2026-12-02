@@ -401,16 +401,21 @@ function redraw(){render();drawC();drawO();drawD();drawM();drawR();route()}
 
 C=ld(LK,'{"chamados":{},"atend":{},"os":{},"config":{},"equip":{}}');C.equip=C.equip||{};readHash();$("mes").value=nowL().slice(0,7);
 render();buildNav();
-if(!(window.claude&&claude.use)){isC=true;buildNav()}
-else{
- claude.use("downloads").then(function(d){dl=d}).catch(function(){});
- claude.use("db").then(function(d){
-  if(!d){isC=true;buildNav();return}
-  db=d;
-  ["chamados","atend","os","config","equip","diario","msg"].forEach(function(col){d.collection(col).onSnapshot(function(s){var m={};s.docs.forEach(function(x){var v=x.data();if(v)m[x.id]=v});if(col==="chamados"){if(seen&&snd&&Object.keys(m).some(function(k){return!seen[k]}))beep();seen={};Object.keys(m).forEach(function(k){seen[k]=1})}if(col==="msg"){if(seenM&&snd&&Object.keys(m).some(function(k){return!seenM[k]&&m[k].de!==meName()&&m[k].nivel!=="sys"}))beep();seenM={};Object.keys(m).forEach(function(k){seenM[k]=1})}C[col]=m;sv(LK,C);redraw()},function(){})});
-  return claude.use("user").then(function(u){return u?u.canEdit():false}).then(function(v){isC=!!v;buildNav()});
- }).catch(function(){isC=true;buildNav()});
-}
+isC=true;
+buildNav();
 </script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ 
+<script>
+const supabase = window.supabase.createClient(
+  "https://qhlnoiserfraphanouuj.supabase.co",
+  "sb_publishable_mg9wuSD-ze0JJyjnAK_5Qg_xvKIWdWn"
+);
+
+console.log("Supabase conectado");
+</script>
+
 </body>
 </html>
+
