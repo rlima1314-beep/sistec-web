@@ -400,6 +400,9 @@ $("nav").onclick=function(e){var b=e.target.closest("button");if(b)show(b.datase
 function redraw(){render();drawC();drawO();drawD();drawM();drawR();route()}
 
 C=ld(LK,'{"chamados":{},"atend":{},"os":{},"config":{},"equip":{}}');C.equip=C.equip||{};readHash();$("mes").value=nowL().slice(0,7);
+ C.equip = C.equip || {};
+C.diario = C.diario || {};
+C.msg = C.msg || {};
 render();buildNav();
 isC=true;
 buildNav();
